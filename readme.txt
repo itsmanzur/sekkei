@@ -133,7 +133,6 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 * Added WordPress block editor (Gutenberg) support: Sekkei opens as a sidebar in the post and page editor
 * Elementor container sync now runs only inside the Elementor editor
 * Removed the Cloud Workspace preview card from the Project Dashboard. It was a non-working mockup; Sekkei keeps all data in your browser and your own WordPress database. Any API key typed into it is cleared from browser storage.
-* Plugin author is now listed as The Readscope.
 * Readme: added missing upgrade notices for 1.9.0 and 1.10.0 and fixed changelog formatting.
 
 = 1.10.0 =

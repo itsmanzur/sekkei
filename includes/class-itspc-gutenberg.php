@@ -78,7 +78,7 @@ class ITSPC_Gutenberg {
         wp_enqueue_script(
             'itspc-gutenberg',
             ITSPC_PLUGIN_URI . '/assets/js/itspc-gutenberg' . $suffix . '.js',
-            array( 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element' ),
+            array( 'wp-plugins', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-i18n' ),
             $this->get_asset_version( 'assets/js/itspc-gutenberg' . $suffix . '.js' ),
             true
         );
