@@ -1,18 +1,20 @@
 === Sekkei - Section Planner & Workflow Toolkit for Elementor ===
 Contributors: readscope, itsmanzur
-Tags: elementor, page builder, elementor addons, workflow, css generator
+Tags: elementor, gutenberg, block editor, workflow, css generator
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Elementor workflow toolkit - plan sections, run audits, manage client feedback, sync design tokens, and hand off projects — right beside your canvas.
+Plan sections, track checklists, manage feedback and hand off projects inside Elementor or the WordPress block editor.
 
 == Description ==
 
-**Sekkei** (設計, Japanese for "design/planning") is the all-in-one workflow companion built specifically for Elementor developers and agencies. It integrates directly into the Elementor editor as a draggable floating panel, or works as a standalone tool from your WordPress dashboard.
+**Sekkei** (設計, Japanese for "design/planning") is the all-in-one workflow companion built specifically for Elementor developers and agencies. It integrates directly into the Elementor editor as a draggable floating panel, opens as a sidebar in the WordPress block editor (Gutenberg), or works as a standalone tool from your WordPress dashboard.
+
+In the block editor, the planning, design, collaboration and export tools are available. The Pre-Publish Audit, Elementor container sync, Elementor Global Styles sync and the Custom CSS Hub require the Elementor editor.
 
 Stop switching between apps and browser tabs — plan, audit, collaborate, and hand off everything in one place, right next to your Elementor canvas.
 
@@ -48,11 +50,13 @@ Stop switching between apps and browser tabs — plan, audit, collaborate, and h
 
 1. **In Elementor Editor**: A floating "Sekkei" button appears. Click or drag it anywhere on screen. Use `Ctrl+Shift+P` to toggle. Drag the panel header to undock it as a floating window — just like Divi or Elementor Navigator. Double-click the header to redock.
 
-2. **In WordPress Admin**: Navigate to Sekkei → Open Tool for a full-screen experience.
+2. **In the Block Editor**: Click the Sekkei icon in the top toolbar, or open it from the ⋮ More menu.
 
-3. **Keyboard Shortcuts**: `Ctrl+Shift+P` to toggle panel. `Escape` to close. `Alt+1` to `Alt+9` and `Alt+0` for instant tab switching.
+3. **In WordPress Admin**: Navigate to Sekkei → Open Tool for a full-screen experience.
 
-4. **Data Storage**: All data is saved in your browser's localStorage — no server requests, no database load, instant performance. Optional database sync available in Export panel.
+4. **Keyboard Shortcuts**: `Ctrl+Shift+P` to toggle panel. `Escape` to close. `Alt+1` to `Alt+9` and `Alt+0` for instant tab switching.
+
+5. **Data Storage**: All data is saved in your browser's localStorage — no server requests, no database load, instant performance. Optional database sync available in Export panel.
 
 = 100% Free & Unlocked =
 
@@ -63,7 +67,8 @@ Sekkei is 100% free and open-source under GPL-2.0+. Every feature is included wi
 1. Upload the `sekkei` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Open any page with Elementor editor — look for the floating "Sekkei" button
-4. Or navigate to Sekkei → Open Tool in the WordPress admin menu
+4. In the block editor, open Sekkei from the top toolbar or the ⋮ More menu
+5. Or navigate to Sekkei → Open Tool in the WordPress admin menu
 
 == Frequently Asked Questions ==
 
@@ -81,11 +86,11 @@ Yes! Use the Export panel to download your project as a .txt file for client han
 
 = Will this slow down my site? =
 
-No. Sekkei only loads in the Elementor editor and WordPress admin — never on the frontend. Zero impact on site performance or page speed.
+No. Sekkei only loads in the page editors and WordPress admin — never on the frontend. Zero impact on site performance or page speed.
 
 = Does Sekkei load anything on my live frontend? =
 
-No. Sekkei is designed for the WordPress admin and Elementor editor only. It does not add frontend widgets, frontend scripts, or frontend styles to visitor-facing pages.
+No. Sekkei is designed for the WordPress admin and page editors only. It does not add frontend widgets, frontend scripts, or frontend styles to visitor-facing pages.
 
 = What happens if my browser storage gets corrupted? =
 
@@ -101,7 +106,7 @@ Open Sekkei, review the Section Planner, complete the Design Checklist, run the 
 
 = Does it work with other page builders? =
 
-Sekkei is designed for Elementor workflows, but the standalone tool (Admin → Open Tool) can be used for planning any website project.
+Sekkei runs inside Elementor and the WordPress block editor (Gutenberg). Features that read or write Elementor data, including the Pre-Publish Audit, are Elementor-only for now. The standalone tool (Admin → Open Tool) can be used for planning any website project.
 
 = Can I drag the floating button and panel? =
 
@@ -124,7 +129,9 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 
 == Changelog ==
 
-= 1.10.1 =
+= 1.11.0 =
+* Added WordPress block editor (Gutenberg) support: Sekkei opens as a sidebar in the post and page editor
+* Elementor container sync now runs only inside the Elementor editor
 * Removed the Cloud Workspace preview card from the Project Dashboard. It was a non-working mockup; Sekkei keeps all data in your browser and your own WordPress database. Any API key typed into it is cleared from browser storage.
 * Plugin author is now listed as The Readscope.
 * Readme: added missing upgrade notices for 1.9.0 and 1.10.0 and fixed changelog formatting.
@@ -246,8 +253,8 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 
 == Upgrade Notice ==
 
-= 1.10.1 =
-Removes the non-working Cloud Workspace preview, updates the author to The Readscope, and tidies the readme.
+= 1.11.0 =
+Adds block editor (Gutenberg) support, removes the non-working Cloud Workspace preview, and updates the author to The Readscope.
 
 = 1.10.0 =
 Adds Command Palette (Ctrl+K), Project Dashboard metrics, mobile audit checks, broken link scanner, and Responsive CSS Builder.

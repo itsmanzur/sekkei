@@ -22,7 +22,7 @@ fi
 
 # Rebuild minified assets when Node is available.
 if command -v npx >/dev/null 2>&1; then
-  for f in itspc-tool itspc-editor itspc-admin; do
+  for f in itspc-tool itspc-editor itspc-admin itspc-gutenberg; do
     npx -y terser "assets/js/$f.js" -o "assets/js/$f.min.js" --compress --mangle
   done
 else

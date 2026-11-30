@@ -150,7 +150,7 @@ class ITSPC_Admin {
           <div class="itspc-header">
             <div>
               <div class="itspc-header-logo">Sek<span>kei</span></div>
-              <div class="itspc-header-sub">Elementor Workflow Companion</div>
+              <div class="itspc-header-sub">Workflow Companion for Elementor & Gutenberg</div>
             </div>
             <div class="itspc-version-badge">v<?php echo esc_html(ITSPC_VERSION); ?></div>
           </div>
@@ -182,8 +182,8 @@ class ITSPC_Admin {
              
                     <div class="itspc-form-row">
                       <div class="itspc-form-label-wrap">
-                        <label class="itspc-form-label"><?php esc_html_e( 'Show in Elementor Editor', 'sekkei' ); ?></label>
-                        <div class="itspc-form-desc"><?php esc_html_e( 'Display the Sekkei button inside the Elementor editor.', 'sekkei' ); ?></div>
+                        <label class="itspc-form-label"><?php esc_html_e( 'Show in Page Editors', 'sekkei' ); ?></label>
+                        <div class="itspc-form-desc"><?php esc_html_e( 'Display Sekkei inside the Elementor editor and the WordPress block editor (Gutenberg).', 'sekkei' ); ?></div>
                       </div>
                       <div class="itspc-form-control">
                         <div class="itspc-toggle-control">
@@ -221,7 +221,7 @@ class ITSPC_Admin {
                     <div class="itspc-form-row">
                       <div class="itspc-form-label-wrap">
                         <label class="itspc-form-label" for="panel_width"><?php esc_html_e( 'Panel Width (px)', 'sekkei' ); ?></label>
-                        <div class="itspc-form-desc"><?php esc_html_e( 'Width of the tool panel (380-680px).', 'sekkei' ); ?></div>
+                        <div class="itspc-form-desc"><?php esc_html_e( 'Width of the tool panel in Elementor editor (380-680px). In Gutenberg, the sidebar width is managed by WordPress.', 'sekkei' ); ?></div>
                       </div>
                       <div class="itspc-form-control" style="display: flex; align-items: center; gap: 10px;">
                         <input type="number" name="panel_width" id="panel_width"
@@ -512,8 +512,8 @@ class ITSPC_Admin {
                   <div class="itspc-step">
                     <div class="itspc-step-num">1</div>
                     <div class="itspc-step-content">
-                      <div class="itspc-step-title"><?php esc_html_e( 'Activate & Open Elementor', 'sekkei' ); ?></div>
-                      <div class="itspc-step-desc"><?php esc_html_e( 'Make sure Sekkei is activated. Open any page or post in Elementor editor.', 'sekkei' ); ?></div>
+                      <div class="itspc-step-title"><?php esc_html_e( 'Activate & Open Your Page Editor', 'sekkei' ); ?></div>
+                      <div class="itspc-step-desc"><?php esc_html_e( 'Make sure Sekkei is activated. Open any page in Elementor editor, or use the WordPress block editor (Gutenberg) — Sekkei works in both.', 'sekkei' ); ?></div>
                     </div>
                   </div>
  
@@ -521,12 +521,7 @@ class ITSPC_Admin {
                     <div class="itspc-step-num">2</div>
                     <div class="itspc-step-content">
                       <div class="itspc-step-title"><?php esc_html_e( 'Launch the Panel', 'sekkei' ); ?></div>
-                      <div class="itspc-step-desc">
-                        <?php esc_html_e( 'Click the floating', 'sekkei' ); ?>
-                        <span class="itspc-inline-badge">Sekkei</span>
-                        <?php esc_html_e( 'button (bottom-right), or press', 'sekkei' ); ?>
-                        <kbd class="itspc-kbd">Ctrl</kbd>+<kbd class="itspc-kbd">Shift</kbd>+<kbd class="itspc-kbd">P</kbd>
-                      </div>
+                      <div class="itspc-step-desc"><?php esc_html_e( 'In Elementor: click the floating Sekkei button (bottom-right) or press Ctrl+Shift+P. In Gutenberg: click the Sekkei icon in the top toolbar or open via the ⋮ More menu.', 'sekkei' ); ?></div>
                     </div>
                   </div>
  
@@ -640,6 +635,16 @@ class ITSPC_Admin {
                       <p><?php esc_html_e( 'No. Sekkei works with the free version of Elementor. No Pro license needed.', 'sekkei' ); ?></p>
                     </div>
                   </div>
+
+                  <div class="itspc-accordion-item">
+                    <button class="itspc-accordion-btn" type="button">
+                      <span><?php esc_html_e( 'Does Sekkei work with Gutenberg (Block Editor)?', 'sekkei' ); ?></span>
+                      <span class="itspc-accordion-arrow">v</span>
+                    </button>
+                    <div class="itspc-accordion-body">
+                      <p><?php esc_html_e( 'Yes! Sekkei works with both Elementor and the WordPress block editor. In Gutenberg, Sekkei appears as a sidebar panel — access it from the toolbar icon or the ⋮ More menu. All workflow features work in both editors.', 'sekkei' ); ?></p>
+                    </div>
+                  </div>
  
                   <div class="itspc-accordion-item">
                     <button class="itspc-accordion-btn" type="button">
@@ -657,7 +662,7 @@ class ITSPC_Admin {
                       <span class="itspc-accordion-arrow">v</span>
                     </button>
                     <div class="itspc-accordion-body">
-                      <p><?php esc_html_e( 'Sekkei only loads its scripts inside the Elementor editor - never on your frontend. Your site\'s load time is completely unaffected.', 'sekkei' ); ?></p>
+                      <p><?php esc_html_e( 'Sekkei only loads its scripts inside the page editor (Elementor or Gutenberg) — never on your frontend. Your site\'s load time is completely unaffected.', 'sekkei' ); ?></p>
                     </div>
                   </div>
  

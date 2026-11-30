@@ -491,6 +491,9 @@ function normalizeState(rawState) {
 }
 
 // ===== INIT =====
+// True when the tool runs inside the WordPress block editor sidebar.
+let isBlockEditor = false;
+
 function init() {
   const savedTheme = localStorage.getItem('itspc_theme');
   if (savedTheme === 'light') {
@@ -500,8 +503,26 @@ function init() {
   }
 
   loadState();
-  syncWithElementor();
-  startElementorAutoSync();
+  // Ask the parent frame which editor we are in; only sync with Elementor when it
+  // confirms. The standalone admin tool gets no reply.
+  (function detectEditor() {
+    if (window.parent === window) {
+      return;
+    }
+    function onEditorCheck(event) {
+      if (event.origin !== window.location.origin) return;
+      if (!event.data || event.data.type !== 'check_editor_reply') return;
+      window.removeEventListener('message', onEditorCheck);
+      if (event.data.isElementor) {
+        syncWithElementor();
+        startElementorAutoSync();
+      } else {
+        isBlockEditor = true;
+      }
+    }
+    window.addEventListener('message', onEditorCheck);
+    window.parent.postMessage({ type: 'check_editor' }, window.location.origin);
+  })();
   initCrossTabSync();
   renderSections();
   renderChecklist();
@@ -514,7 +535,7 @@ function init() {
   updateBadges();
   renderOnboarding();
   updateDataHealthStatus();
-  // Remove the key left by the old Cloud Workspace mockup (removed in 1.10.1).
+  // Remove the key left by the old Cloud Workspace mockup (removed in 1.11.0).
   try { localStorage.removeItem('itspc_cloud_api_key'); } catch (e) {}
 }
 
@@ -2140,6 +2161,10 @@ function copyColorsAsCSS() {
 }
 
 function syncColorsToElementor() {
+  if (isBlockEditor) {
+    toast('Elementor color sync is available in the Elementor editor only.');
+    return;
+  }
   const colors = proj().colors || [];
   if (!colors.length) {
     toast('No colors in palette to sync.');
@@ -2299,6 +2324,10 @@ function addCustomPair() {
 }
 
 function syncFontsToElementor(heading, body) {
+  if (isBlockEditor) {
+    toast('Elementor font sync is available in the Elementor editor only.');
+    return;
+  }
   if (!heading || !body) return;
   window.parent.postMessage({
     type: 'itspc_sync_fonts',
@@ -3123,6 +3152,12 @@ function getAjaxConfig() {
       nonce: window.parent.itspcData.ajaxNonce
     };
   }
+  if (window.parent && window.parent.itspcGutenberg && window.parent.itspcGutenberg.ajaxUrl) {
+    return {
+      url: window.parent.itspcGutenberg.ajaxUrl,
+      nonce: window.parent.itspcGutenberg.nonce
+    };
+  }
   if (window.parent && window.parent.itspcAdminData && window.parent.itspcAdminData.ajaxUrl) {
     return {
       url: window.parent.itspcAdminData.ajaxUrl,
@@ -3434,6 +3469,10 @@ function startElementorAutoSync() {
 
 // Run Audit Scan
 function runAudit() {
+  if (isBlockEditor) {
+    toast('The page audit is available in the Elementor editor only.');
+    return;
+  }
   const placeholder = document.getElementById('audit-placeholder');
   const resultsCard = document.getElementById('audit-results-card');
   const errorCard = document.getElementById('audit-error-card');
@@ -3732,6 +3771,10 @@ window.addEventListener('message', function(event) {
  * Scattered Custom CSS Hub Functions
  */
 function scanScatteredCSS() {
+  if (isBlockEditor) {
+    toast('The custom CSS scan is available in the Elementor editor only.');
+    return;
+  }
   const list = document.getElementById('scattered-css-list');
   if (!list) return;
   list.innerHTML = '<div style="font-size:12px;color:var(--text3);text-align:center;padding:16px 0;"><i class="ti ti-loader-quarter rotate" style="animation: spin 1s linear infinite; font-size: 18px; display: block; margin: 0 auto 8px;"></i>Scanning editor widgets...</div>';

@@ -1,0 +1,25 @@
+/* Sekkei Gutenberg sidebar styles */
+
+.itspc-gutenberg-sidebar {
+	height: 100%;
+}
+
+.itspc-gutenberg-sidebar .components-panel__body {
+	padding: 0;
+	border: none;
+}
+
+.itspc-tool-iframe {
+	width: 100%;
+	height: calc(100vh - 56px);
+	min-height: 500px;
+	border: none;
+	display: block;
+	background: #0E0D13;
+}
+
+.itspc-gutenberg-sidebar .components-panel__header {
+	background: #0E0D13;
+	color: #fff;
+	border-bottom: 2px solid #C8FF00;
+}

@@ -9,8 +9,8 @@
  * @wordpress-plugin
  * Plugin Name:       Sekkei - Section Planner & Workflow Toolkit for Elementor
  * Plugin URI:        https://wordpress.org/plugins/sekkei/
- * Description:       A workflow tool for Elementor - section planner, design checklist, color palette, font pairing, CSS generator, and project notes.
- * Version:           1.10.1
+ * Description:       A workflow tool for Elementor and the block editor - section planner, design checklist, color palette, font pairing, CSS generator, and project notes.
+ * Version:           1.11.0
  * Author:            The Readscope
  * Author URI:        https://thereadscope.com
  * Text Domain:       sekkei
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin constants
  */
 if ( ! defined( 'ITSPC_VERSION' ) ) {
-    define( 'ITSPC_VERSION', '1.10.1' );
+    define( 'ITSPC_VERSION', '1.11.0' );
 }
 if ( ! defined( 'ITSPC_PLUGIN_DIR' ) ) {
     define( 'ITSPC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

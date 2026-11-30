@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sekkei — Gutenberg Implementation Plan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  --lime:#C8FF00;--lime-dk:#6b8a00;--lime-mid:#8fb300;
+  --dark:#0E0D13;--ink:#111827;--surface:#F4F4EF;
+  --card:#ffffff;--line:#e5e5e0;--muted:#6b7280;--dim:#374151;
+  --green:#15803d;--green-bg:#f0fdf4;--green-bd:#86efac;
+  --blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#93c5fd;
+  --orange:#c2410c;--orange-bg:#fff7ed;--orange-bd:#fed7aa;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-bd:#c4b5fd;
+  --red:#dc2626;--red-bg:#fef2f2;--red-bd:#fca5a5;
+  --r:12px;--shadow:0 2px 16px rgba(0,0,0,.07);
+  --font:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--surface);color:var(--ink);font:15px/1.65 var(--font)}
+
+header{background:var(--dark);padding:52px 24px 44px;position:relative;overflow:hidden}
+header::after{content:'';position:absolute;top:-120px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,255,0,.1),transparent 65%);pointer-events:none}
+.wrap{max-width:1100px;margin:auto}
+.wordmark{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:24px}
+.wordmark em{color:var(--lime);font-style:normal}
+h1{font-size:38px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.5px;margin-bottom:12px}
+h1 span{color:var(--lime)}
+.sub{color:#9ca3af;max-width:680px;font-size:15px;line-height:1.7}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;font-size:12px;color:#9ca3af;background:rgba(255,255,255,.05)}
+.pill.lime{border-color:rgba(200,255,0,.3);color:var(--lime);background:rgba(200,255,0,.07)}
+
+main{padding:44px 24px 88px}
+h2{font-size:21px;font-weight:800;color:var(--ink);margin:52px 0 18px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+h2::before{content:'';display:block;width:4px;height:22px;background:var(--lime-mid);border-radius:2px;flex-shrink:0}
+h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+p{color:var(--dim);font-size:14px;line-height:1.75;margin-bottom:8px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card.accent{border-left:4px solid var(--lime-mid);background:#fafff0}
+.card.blue-accent{border-left:4px solid var(--blue)}
+.card.orange-accent{border-left:4px solid var(--orange)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.badge.green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.badge.blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd)}
+.badge.orange{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-bd)}
+.badge.purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
+.badge.lime{background:#f5ffe0;color:var(--lime-dk);border:1px solid #b8d940}
+.badge.red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+
+.note{border-left:3px solid var(--lime-mid);background:#f5ffe0;padding:16px 18px;border-radius:0 var(--r) var(--r) 0;margin:16px 0}
+.note strong{color:var(--lime-dk);font-size:14px;display:block;margin-bottom:4px}
+.alert{border:1px solid var(--orange-bd);background:var(--orange-bg);border-radius:var(--r);padding:14px 16px;font-size:13px;color:#7c2d12;margin:14px 0}
+
+code{background:#f1f1ec;border:1px solid var(--line);border-radius:4px;padding:2px 6px;font:13px var(--mono);color:var(--purple)}
+pre{background:var(--dark);border-radius:var(--r);padding:20px;overflow-x:auto;margin:12px 0}
+pre code{background:none;border:none;padding:0;color:#e2e8f0;font-size:13px;line-height:1.8}
+.comment{color:#6b7280}
+.kw{color:#93c5fd}
+.str{color:#86efac}
+.fn{color:#fde68a}
+
+.step-list{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--lime-mid);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.step-body p{margin:0;font-size:13px}
+
+.file-tree{background:var(--dark);border-radius:var(--r);padding:20px;font:13px/2 var(--mono)}
+.file-tree .dir{color:#93c5fd;font-weight:600}
+.file-tree .file{color:#e2e8f0}
+.file-tree .new{color:#86efac}
+.file-tree .comment{color:#6b7280}
+
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 28px 20px}
+.tl-item::before{content:'';position:absolute;left:-13px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--line);border:2px solid var(--surface)}
+.tl-item.now::before{background:var(--lime-mid);box-shadow:0 0 0 4px rgba(143,179,0,.15)}
+.tl-phase{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--lime-dk);margin-bottom:3px}
+.tl-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+.table-wrap{overflow-x:auto;border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8f8f5;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td{color:var(--dim)}
+td:first-child{color:var(--ink);font-weight:600}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--muted)}
+.partial{color:var(--orange);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;font-size:13px;color:var(--muted);background:var(--card)}
+footer span{color:var(--lime-dk);font-weight:700}
+
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <div class="wordmark">Sek<em>kei</em> 設計</div>
+  <h1>Gutenberg <span>Integration</span><br>Implementation Plan</h1>
+  <p class="sub">Same plugin, dual editor support — Elementor আর Gutenberg দুটোতেই Sekkei চলবে। Option A strategy: detect → route → render।</p>
+  <div class="pills">
+    <span class="pill lime">Target: v1.11.0</span>
+    <span class="pill">Strategy: Same Plugin, Dual Support</span>
+    <span class="pill">API: PluginSidebar + Block Editor API</span>
+    <span class="pill">Data: Shared localStorage</span>
+  </div>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- WHY -->
+<h2>কেন এটা করা উচিত</h2>
+<div class="grid g3">
+  <div class="card accent">
+    <div class="badge lime">Market Size</div>
+    <h3>Gutenberg = WordPress Core</h3>
+    <p>Gutenberg WordPress-এর default editor — যে কেউ WP use করে সে Gutenberg user। Elementor user যেখানে ~5M, Gutenberg user সেখানে ~500M+ WordPress site।</p>
+  </div>
+  <div class="card accent">
+    <div class="badge lime">One Plugin</div>
+    <h3>Install count দ্বিগুণ হবে</h3>
+    <p>"Works with Gutenberg & Elementor" — এই একটা line WP.org-এ install rate dramatically বাড়াবে। দুটো আলাদা plugin maintain করতে হবে না।</p>
+  </div>
+  <div class="card accent">
+    <div class="badge lime">Positioning</div>
+    <h3>Editor-agnostic workflow tool</h3>
+    <p>Sekkei তখন আর "Elementor companion" না — "WordPress workflow companion"। এটা Pro version-এর জন্য অনেক বড় market open করবে।</p>
+  </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<h2>Architecture — কীভাবে কাজ করবে</h2>
+<div class="note">
+  <strong>Core idea:</strong>
+  PHP side detect করবে কোন editor active। Elementor হলে current sliding panel চলবে। Gutenberg হলে WordPress PluginSidebar API দিয়ে React-based sidebar panel খুলবে। Data storage একই — localStorage, same keys।
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card blue-accent">
+    <div class="badge blue">Elementor Editor</div>
+    <h3>Current Flow (unchanged)</h3>
+    <div class="step-list">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h4>PHP detects Elementor</h4><p><code>did_action('elementor/loaded')</code> → true হলে এই flow।</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Floating FAB button inject</h4><p><code>itspc-editor.js</code> Elementor editor-এ FAB button add করে।</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h4>iframe panel load</h4><p>FAB click → <code>assets/tool/index.html</code> iframe হিসেবে load।</p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--purple)">
+    <div class="badge purple">Gutenberg Editor</div>
+    <h3>New Flow (to build)</h3>
+    <div class="step-list">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h4>PHP detects Gutenberg</h4><p>Elementor না থাকলে বা post type block editor use করলে → Gutenberg flow।</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h4>React PluginSidebar register</h4><p><code>wp.plugins.registerPlugin()</code> দিয়ে Sekkei sidebar register হবে।</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Same tool, sidebar-এ</h4><p><code>assets/tool/index.html</code> iframe হিসেবে PluginSidebar-এর ভেতরে load।</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILE STRUCTURE -->
+<h2>নতুন File Structure</h2>
+<div class="file-tree">
+  <div><span class="dir">sekkei/</span></div>
+  <div>&nbsp;&nbsp;<span class="dir">assets/</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">js/</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">itspc-editor.js</span> &nbsp;<span class="comment">← Elementor specific (unchanged)</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="new">itspc-gutenberg.js</span> &nbsp;<span class="comment">← NEW: Gutenberg PluginSidebar React component</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="new">itspc-gutenberg.min.js</span> &nbsp;<span class="comment">← NEW: minified build</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">itspc-tool.js</span> &nbsp;<span class="comment">← Shared tool logic (unchanged)</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">css/</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="new">itspc-gutenberg.css</span> &nbsp;<span class="comment">← NEW: Gutenberg sidebar styles</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">tool/</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">index.html</span> &nbsp;<span class="comment">← Shared tool (unchanged, used by both)</span></div>
+  <div>&nbsp;&nbsp;<span class="dir">includes/</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">class-itspc-elementor.php</span> &nbsp;<span class="comment">← Elementor integration (unchanged)</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="new">class-itspc-gutenberg.php</span> &nbsp;<span class="comment">← NEW: Gutenberg integration class</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">class-itspc-admin.php</span> &nbsp;<span class="comment">← Updated: load gutenberg class</span></div>
+  <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">class-itspc-core.php</span> &nbsp;<span class="comment">← Updated: detect editor, route to correct class</span></div>
+</div>
+
+<!-- GEMINI PROMPT -->
+<h2>Gemini/Cursor-কে দেওয়ার Prompt</h2>
+
+<div class="card">
+  <div class="badge orange">Phase 1 — Core Integration</div>
+  <h3>Step 1: Editor Detection + Routing</h3>
+  <p>প্রথমে <code>class-itspc-core.php</code>-এ এই logic যোগ করতে হবে:</p>
+  <pre><code><span class="comment">// In class-itspc-core.php — init() method</span>
+<span class="kw">public function</span> <span class="fn">init</span>() {
+    <span class="comment">// Elementor integration (existing)</span>
+    <span class="kw">if</span> ( did_action( <span class="str">'elementor/loaded'</span> ) || is_plugin_active( <span class="str">'elementor/elementor.php'</span> ) ) {
+        require_once ITSPC_PLUGIN_DIR . <span class="str">'includes/class-itspc-elementor.php'</span>;
+        <span class="kw">new</span> <span class="fn">ITSPC_Elementor</span>();
+    }
+
+    <span class="comment">// Gutenberg integration (new)</span>
+    <span class="kw">if</span> ( function_exists( <span class="str">'register_block_type'</span> ) ) {
+        require_once ITSPC_PLUGIN_DIR . <span class="str">'includes/class-itspc-gutenberg.php'</span>;
+        <span class="kw">new</span> <span class="fn">ITSPC_Gutenberg</span>();
+    }
+}</code></pre>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="badge orange">Phase 1 — Core Integration</div>
+  <h3>Step 2: class-itspc-gutenberg.php বানানো</h3>
+  <pre><code><span class="kw">&lt;?php</span>
+<span class="comment">// includes/class-itspc-gutenberg.php</span>
+<span class="kw">if</span> ( ! defined( <span class="str">'ABSPATH'</span> ) ) exit;
+
+<span class="kw">class</span> <span class="fn">ITSPC_Gutenberg</span> {
+
+    <span class="kw">public function</span> <span class="fn">__construct</span>() {
+        add_action( <span class="str">'enqueue_block_editor_assets'</span>, [ $this, <span class="str">'enqueue_assets'</span> ] );
+    }
+
+    <span class="kw">public function</span> <span class="fn">enqueue_assets</span>() {
+        <span class="comment">// Gutenberg React sidebar script</span>
+        wp_enqueue_script(
+            <span class="str">'itspc-gutenberg'</span>,
+            ITSPC_PLUGIN_URI . <span class="str">'/assets/js/itspc-gutenberg.min.js'</span>,
+            [ <span class="str">'wp-plugins'</span>, <span class="str">'wp-editor'</span>, <span class="str">'wp-element'</span>, <span class="str">'wp-components'</span> ],
+            ITSPC_VERSION,
+            <span class="kw">true</span>
+        );
+
+        <span class="comment">// Pass tool URL to JS</span>
+        wp_localize_script( <span class="str">'itspc-gutenberg'</span>, <span class="str">'itspcGutenberg'</span>, [
+            <span class="str">'toolUrl'</span>    => ITSPC_PLUGIN_URI . <span class="str">'/assets/tool/index.html'</span>,
+            <span class="str">'pluginUrl'</span>  => ITSPC_PLUGIN_URI,
+            <span class="str">'version'</span>    => ITSPC_VERSION,
+            <span class="str">'ajaxUrl'</span>    => admin_url( <span class="str">'admin-ajax.php'</span> ),
+            <span class="str">'nonce'</span>      => wp_create_nonce( <span class="str">'itspc-ajax-nonce'</span> ),
+        ] );
+
+        <span class="comment">// Sidebar styles</span>
+        wp_enqueue_style(
+            <span class="str">'itspc-gutenberg'</span>,
+            ITSPC_PLUGIN_URI . <span class="str">'/assets/css/itspc-gutenberg.css'</span>,
+            [],
+            ITSPC_VERSION
+        );
+    }
+}</code></pre>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="badge orange">Phase 1 — Core Integration</div>
+  <h3>Step 3: itspc-gutenberg.js — React PluginSidebar</h3>
+  <pre><code><span class="comment">// assets/js/itspc-gutenberg.js</span>
+<span class="comment">// WordPress block editor globals — no npm needed</span>
+<span class="kw">const</span> { registerPlugin } = wp.plugins;
+<span class="kw">const</span> { PluginSidebar, PluginSidebarMoreMenuItem } = wp.editor;
+<span class="kw">const</span> { createElement: el, useState } = wp.element;
+<span class="kw">const</span> { __ } = wp.i18n;
+
+<span class="comment">// Tool URL passed from PHP via wp_localize_script</span>
+<span class="kw">const</span> TOOL_URL = itspcGutenberg.toolUrl;
+
+<span class="comment">// Main Sekkei Sidebar component</span>
+<span class="kw">const</span> <span class="fn">SekkeiSidebar</span> = () => {
+    <span class="kw">return</span> el(
+        wp.element.Fragment,
+        <span class="kw">null</span>,
+
+        <span class="comment">// "Sekkei" item in More menu (⋮)</span>
+        el( PluginSidebarMoreMenuItem, {
+            target: <span class="str">'sekkei-sidebar'</span>,
+            icon: <span class="str">'admin-tools'</span>,
+        }, <span class="str">'Sekkei'</span> ),
+
+        <span class="comment">// The actual sidebar panel</span>
+        el( PluginSidebar, {
+            name: <span class="str">'sekkei-sidebar'</span>,
+            title: <span class="str">'Sekkei 設計'</span>,
+            icon: <span class="str">'admin-tools'</span>,
+            className: <span class="str">'itspc-gutenberg-sidebar'</span>,
+        },
+            <span class="comment">// iframe loads the existing tool</span>
+            el( <span class="str">'iframe'</span>, {
+                src: TOOL_URL,
+                className: <span class="str">'itspc-tool-iframe'</span>,
+                title: <span class="str">'Sekkei Tool'</span>,
+            })
+        )
+    );
+};
+
+<span class="comment">// Register the plugin</span>
+registerPlugin( <span class="str">'sekkei'</span>, {
+    render: SekkeiSidebar,
+    icon: <span class="str">'admin-tools'</span>,
+});</code></pre>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="badge orange">Phase 1 — Core Integration</div>
+  <h3>Step 4: itspc-gutenberg.css — Sidebar Styles</h3>
+  <pre><code><span class="comment">/* assets/css/itspc-gutenberg.css */</span>
+
+<span class="comment">/* Sidebar panel full height */</span>
+.itspc-gutenberg-sidebar .components-panel__body {
+    padding: 0;
+    border: none;
+}
+
+<span class="comment">/* iframe fills the sidebar */</span>
+.itspc-tool-iframe {
+    width: 100%;
+    height: calc(100vh - 120px);
+    min-height: 500px;
+    border: none;
+    display: block;
+    background: #0E0D13;
+}
+
+<span class="comment">/* Sidebar header branding */</span>
+.itspc-gutenberg-sidebar .components-panel__header {
+    background: #0E0D13;
+    color: #fff;
+    border-bottom: 2px solid #C8FF00;
+}</code></pre>
+</div>
+
+<!-- FULL GEMINI PROMPT -->
+<h2>Gemini-কে দেওয়ার Full Prompt</h2>
+<div class="card orange-accent">
+  <div class="badge orange">Copy করো — Gemini/Cursor-এ paste করো</div>
+  <p style="font-size:13px;line-height:1.9;color:var(--dim)">
+    Add Gutenberg (Block Editor) support to Sekkei plugin alongside the existing Elementor integration. The goal is: same plugin, dual editor support. Do NOT remove or change any existing Elementor code.<br><br>
+
+    <strong style="color:var(--ink)">1. Create `includes/class-itspc-gutenberg.php`</strong><br>
+    A new class `ITSPC_Gutenberg` with a constructor that hooks into `enqueue_block_editor_assets`. The hook should enqueue a new script `itspc-gutenberg` from `assets/js/itspc-gutenberg.min.js` with dependencies `['wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-i18n']`, and localize it with `itspcGutenberg` object containing: `toolUrl` (plugin URI + `/assets/tool/index.html`), `pluginUrl`, `version` (ITSPC_VERSION), `ajaxUrl`, `nonce` (wp_create_nonce 'itspc-ajax-nonce'). Also enqueue `assets/css/itspc-gutenberg.css`.<br><br>
+
+    <strong style="color:var(--ink)">2. Update `includes/class-itspc-core.php`</strong><br>
+    In the `init()` method, after the existing Elementor class load block, add: `if ( function_exists('register_block_type') ) { require_once ITSPC_PLUGIN_DIR . 'includes/class-itspc-gutenberg.php'; new ITSPC_Gutenberg(); }`<br><br>
+
+    <strong style="color:var(--ink)">3. Create `assets/js/itspc-gutenberg.js`</strong><br>
+    Using WordPress global variables (no npm/webpack needed), register a PluginSidebar called 'sekkei-sidebar' with title 'Sekkei 設計'. Inside the sidebar, render an iframe with src from `itspcGutenberg.toolUrl`, className `itspc-tool-iframe`, full height. Also add a `PluginSidebarMoreMenuItem` so users can open it from the block editor More menu (⋮). Use `wp.plugins.registerPlugin`, `wp.editor.PluginSidebar`, `wp.editor.PluginSidebarMoreMenuItem`, `wp.element.createElement`.<br><br>
+
+    <strong style="color:var(--ink)">4. Create `assets/css/itspc-gutenberg.css`</strong><br>
+    Style the sidebar: iframe fills full height (`calc(100vh - 120px)`, min 500px), no border, background `#0E0D13`. Sidebar panel has no padding. Header has dark background with lime (`#C8FF00`) bottom border.<br><br>
+
+    <strong style="color:var(--ink)">5. Create `assets/js/itspc-gutenberg.min.js`</strong><br>
+    Minified version of itspc-gutenberg.js (use Terser or manual minification).<br><br>
+
+    <strong style="color:var(--ink)">6. Update `readme.txt`</strong><br>
+    In the Description section add: "Works with both Elementor and the WordPress Block Editor (Gutenberg)." In Tags add `block-editor` and `gutenberg`. Do not change version yet.<br><br>
+
+    Important: Do NOT change any existing files except `class-itspc-core.php` (add 3 lines) and `readme.txt` (2 small additions). Everything else is new files only.
+  </p>
+</div>
+
+<!-- WHAT WORKS, WHAT NEEDS ADAPTATION -->
+<h2>Tool-এর কোন Features Gutenberg-এ কাজ করবে</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Feature</th><th>Gutenberg-এ কাজ করবে?</th><th>কারণ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Section Planner</td><td class="yes">✓ সরাসরি</td><td>localStorage-based, editor-independent</td></tr>
+      <tr><td>Design Checklist</td><td class="yes">✓ সরাসরি</td><td>localStorage-based</td></tr>
+      <tr><td>Color Palette</td><td class="yes">✓ সরাসরি</td><td>localStorage-based</td></tr>
+      <tr><td>Font Pairing</td><td class="yes">✓ সরাসরি</td><td>localStorage-based</td></tr>
+      <tr><td>Design Tokens</td><td class="yes">✓ সরাসরি</td><td>CSS copy করা, editor-independent</td></tr>
+      <tr><td>CSS Generator</td><td class="yes">✓ সরাসরি</td><td>Code generation, editor-independent</td></tr>
+      <tr><td>Project Notes</td><td class="yes">✓ সরাসরি</td><td>localStorage-based</td></tr>
+      <tr><td>Agency Cockpit</td><td class="yes">✓ সরাসরি</td><td>localStorage-based</td></tr>
+      <tr><td>Export & Backup</td><td class="yes">✓ সরাসরি</td><td>localStorage + WP AJAX</td></tr>
+      <tr><td>Pre-Publish Audit</td><td class="partial">⚡ Partial</td><td>DOM scan করে — Gutenberg DOM-এ adapt করতে হবে। Block selectors আলাদা।</td></tr>
+      <tr><td>Elementor Selector Helper</td><td class="no">✗ N/A</td><td>Elementor-specific postMessage, Gutenberg-এ irrelevant</td></tr>
+      <tr><td>Elementor Global Styles Sync</td><td class="no">✗ N/A</td><td>Elementor Kit-specific — v2.0-এ Gutenberg FSE sync plan করা যাবে</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- AUDIT ADAPTATION -->
+<h2>Pre-Publish Audit — Gutenberg Adaptation</h2>
+<div class="card blue-accent">
+  <div class="badge blue">Phase 2 — বাদে করবে</div>
+  <h3>Block Editor DOM Selectors</h3>
+  <p>Elementor-এ scan করে <code>.elementor-section</code>, <code>.elementor-widget</code>। Gutenberg-এ block structure আলাদা:</p>
+  <pre><code><span class="comment">// Elementor selectors (current)</span>
+document.querySelectorAll(<span class="str">'.elementor-section'</span>)
+document.querySelectorAll(<span class="str">'.elementor-widget-image img'</span>)
+
+<span class="comment">// Gutenberg selectors (to add)</span>
+document.querySelectorAll(<span class="str">'.wp-block'</span>)
+document.querySelectorAll(<span class="str">'.wp-block-image img'</span>)
+document.querySelectorAll(<span class="str">'.wp-block-heading'</span>)
+document.querySelectorAll(<span class="str">'.wp-block-button__link'</span>)</code></pre>
+  <p style="margin-top:8px">Phase 1-এ এটা করতে হবে না। iframe tool-এর সব localStorage features সরাসরি কাজ করবে। Audit adaptation Phase 2-তে।</p>
+</div>
+
+<!-- TIMELINE -->
+<h2>Implementation Timeline</h2>
+<div class="tl">
+  <div class="tl-item now">
+    <div class="tl-phase">v1.11.0 — এখনই</div>
+    <div class="tl-title">Phase 1: Basic Gutenberg Sidebar</div>
+    <div class="tl-desc">উপরের Gemini prompt দিয়ে basic integration করো। PluginSidebar-এ iframe tool load হবে। Section Planner, Checklist, Color, Font, Tokens, Notes, Export — সব সরাসরি কাজ করবে। Audit-এর Elementor-specific parts hide হবে Gutenberg-এ।</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-phase">v1.12.0</div>
+    <div class="tl-title">Phase 2: Gutenberg Audit Engine</div>
+    <div class="tl-desc">itspc-editor.js-এ editor detect করে block selectors use করবে। `.wp-block-image img`, `.wp-block-heading`, `.wp-block-button` সব scan করবে। Alt text, heading sequence, broken links — Gutenberg DOM-এ কাজ করবে।</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-phase">v2.0.0</div>
+    <div class="tl-title">Phase 3: Full Site Editing (FSE) Support</div>
+    <div class="tl-desc">WordPress FSE theme-এ Global Styles sync। Block-level design tokens। Pattern library integration। এটা দূরের plan — Phase 1 আর 2 আগে করো।</div>
+  </div>
+</div>
+
+<!-- VERSION BUMP NOTE -->
+<div class="note" style="margin-top:32px">
+  <strong>Version bump করবে কখন:</strong>
+  Gemini কাজ শেষ করলে zip দাও। আমি audit করবো — সব ঠিক থাকলে version <code>1.11.0</code> করে deploy করবো। readme-এ "Gutenberg" tag যোগ করবো — এটা WP.org-এ search visibility বাড়াবে।
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Sek<span>kei</span> 設計 · Gutenberg Implementation Plan · itsmanzur · জুলাই ২০২৬</div>
+</footer>
+</body>
+</html>

@@ -42,8 +42,9 @@ class ITSPC_Core {
         $this->includes();
         $this->init_admin();
 
-        // Initialize Elementor integration when plugins are loaded
+        // Initialize editor integrations when plugins are loaded
         add_action( 'plugins_loaded', array( $this, 'init_elementor' ) );
+        add_action( 'plugins_loaded', array( $this, 'init_gutenberg' ) );
         add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 
         // Plugin action links
@@ -56,6 +57,7 @@ class ITSPC_Core {
     private function includes() {
         require_once ITSPC_PLUGIN_DIR . 'includes/class-itspc-admin.php';
         require_once ITSPC_PLUGIN_DIR . 'includes/class-itspc-elementor.php';
+        require_once ITSPC_PLUGIN_DIR . 'includes/class-itspc-gutenberg.php';
     }
 
     /**
@@ -75,6 +77,15 @@ class ITSPC_Core {
             } else {
                 add_action( 'admin_notices', array( $this, 'elementor_version_warning' ) );
             }
+        }
+    }
+
+    /**
+     * Initialize Gutenberg (Block Editor) integration.
+     */
+    public function init_gutenberg() {
+        if ( function_exists( 'register_block_type' ) ) {
+            new ITSPC_Gutenberg();
         }
     }
 
