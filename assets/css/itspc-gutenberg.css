@@ -11,8 +11,8 @@
 
 .itspc-tool-iframe {
 	width: 100%;
-	height: calc(100vh - 56px);
-	min-height: 500px;
+	height: calc(100vh - 180px);
+	min-height: 360px;
 	border: none;
 	display: block;
 	background: #0E0D13;
