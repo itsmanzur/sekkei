@@ -723,12 +723,12 @@ class ITSPC_Admin {
                       <div class="itspc-about-grid">
                           <div class="itspc-about-text">
                               <div class="itspc-about-logo">Sek<span>kei</span></div>
-                              <p style="margin-top: 12px; font-size: 14px; color: #6B7280; font-weight: 500;"><?php esc_html_e( 'Built by itsmanzur', 'sekkei' ); ?></p>
+                              <p style="margin-top: 12px; font-size: 14px; color: #6B7280; font-weight: 500;"><?php esc_html_e( 'Built by The Readscope', 'sekkei' ); ?></p>
                               <p><?php esc_html_e( 'I\'m an independent WordPress developer building modern workflow tools to speed up your web development process. Sekkei was born out of the need to eliminate browser-tab clutter and app-switching fatigue while planning and structuring Elementor layouts.', 'sekkei' ); ?></p>
                               <p><?php esc_html_e( 'If Sekkei helps you design better websites faster, please consider leaving a review on WordPress.org to support the ongoing development of this 100% free plugin!', 'sekkei' ); ?></p>
                               
                               <div style="margin-top: 24px; display: flex; gap: 20px;">
-                                  <a href="https://profiles.wordpress.org/itsmanzur/" target="_blank" rel="noopener noreferrer" class="itspc-link-btn"> <?php esc_html_e( 'Profile', 'sekkei' ); ?></a>
+                                  <a href="https://thereadscope.com" target="_blank" rel="noopener noreferrer" class="itspc-link-btn"> <?php esc_html_e( 'Website', 'sekkei' ); ?></a>
                                   <a href="https://wordpress.org/support/plugin/sekkei/" target="_blank" rel="noopener noreferrer" class="itspc-link-btn"> <?php esc_html_e( 'Get Support', 'sekkei' ); ?></a>
                                   <a href="https://wordpress.org/support/plugin/sekkei/reviews/" target="_blank" rel="noopener noreferrer" class="itspc-link-btn"> <?php esc_html_e( 'Rate & Review', 'sekkei' ); ?></a>
                               </div>

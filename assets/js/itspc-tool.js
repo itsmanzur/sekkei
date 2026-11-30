@@ -514,7 +514,8 @@ function init() {
   updateBadges();
   renderOnboarding();
   updateDataHealthStatus();
-  restoreCloudConfig();
+  // Remove the key left by the old Cloud Workspace mockup (removed in 1.10.1).
+  try { localStorage.removeItem('itspc_cloud_api_key'); } catch (e) {}
 }
 
 /**
@@ -5170,57 +5171,6 @@ function generateClientReport() {
   a.click();
   URL.revokeObjectURL(a.href);
   toast('Printable Client Handoff Report generated!');
-}
-
-/**
- * Synchronize project backups to Sekkei Cloud workspace (v2.0 Beta).
- */
-function syncToSekkeiCloud() {
-  const apiKeyInput = document.getElementById('cloud-api-key');
-  const statusEl = document.getElementById('cloud-sync-status');
-  const syncBtn = document.getElementById('btn-cloud-sync');
-  if (!apiKeyInput || !statusEl || !syncBtn) return;
-
-  const key = apiKeyInput.value.trim();
-  if (!key) {
-    toast('API key is required.');
-    apiKeyInput.focus();
-    return;
-  }
-
-  if (!/^sk_(live|test)_[a-zA-Z0-9]{24,48}$/.test(key)) {
-    toast('Invalid API key format. Should start with sk_live_ or sk_test_');
-    return;
-  }
-
-  // Save API Key
-  localStorage.setItem('itspc_cloud_api_key', key);
-
-  syncBtn.disabled = true;
-  syncBtn.innerHTML = '<i class="ti ti-loader rotate" style="display:inline-block;animation:spin 1s linear infinite"></i> Syncing...';
-  statusEl.innerHTML = '<i class="ti ti-loader rotate" style="display:inline-block;animation:spin 1s linear infinite"></i> Connecting to cloud...';
-
-  setTimeout(() => {
-    syncBtn.disabled = false;
-    syncBtn.innerHTML = '<i class="ti ti-cloud-upload"></i> Sync Now';
-    statusEl.innerHTML = `<i class="ti ti-circle-check" style="color:#C8FF00"></i> Synced to Cloud &bull; Last run: ${new Date().toLocaleTimeString()}`;
-    toast('Cloud Sync completed successfully!');
-  }, 1800);
-}
-
-/**
- * Restore saved Cloud key configurations.
- */
-function restoreCloudConfig() {
-  const savedKey = localStorage.getItem('itspc_cloud_api_key');
-  const apiKeyInput = document.getElementById('cloud-api-key');
-  const statusEl = document.getElementById('cloud-sync-status');
-  if (savedKey && apiKeyInput) {
-    apiKeyInput.value = savedKey;
-    if (statusEl) {
-      statusEl.innerHTML = '<i class="ti ti-circle-check" style="color:#C8FF00"></i> Cloud Workspace Connected (Standby)';
-    }
-  }
 }
 
 /**

@@ -1,18 +1,18 @@
 <?php
 /**
  * @package   Sekkei
- * @author    itsmanzur
+ * @author    The Readscope
  * @license   GPL-2.0+
- * @link      https://profiles.wordpress.org/itsmanzur/
- * @copyright 2026 itsmanzur
+ * @link      https://thereadscope.com
+ * @copyright 2026 The Readscope
  *
  * @wordpress-plugin
  * Plugin Name:       Sekkei - Section Planner & Workflow Toolkit for Elementor
  * Plugin URI:        https://wordpress.org/plugins/sekkei/
  * Description:       A workflow tool for Elementor - section planner, design checklist, color palette, font pairing, CSS generator, and project notes.
- * Version:           1.10.0
- * Author:            itsmanzur
- * Author URI:        https://profiles.wordpress.org/itsmanzur/
+ * Version:           1.10.1
+ * Author:            The Readscope
+ * Author URI:        https://thereadscope.com
  * Text Domain:       sekkei
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin constants
  */
 if ( ! defined( 'ITSPC_VERSION' ) ) {
-    define( 'ITSPC_VERSION', '1.10.0' );
+    define( 'ITSPC_VERSION', '1.10.1' );
 }
 if ( ! defined( 'ITSPC_PLUGIN_DIR' ) ) {
     define( 'ITSPC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

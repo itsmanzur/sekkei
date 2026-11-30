@@ -428,7 +428,7 @@ msgid "About the Developer"
 msgstr ""
 
 #: ../includes/class-itspc-admin.php:720
-msgid "Built by itsmanzur"
+msgid "Built by The Readscope"
 msgstr ""
 
 #: ../includes/class-itspc-admin.php:721
@@ -440,7 +440,7 @@ msgid "If Sekkei helps you design better websites faster, please consider leavin
 msgstr ""
 
 #: ../includes/class-itspc-admin.php:725
-msgid "Profile"
+msgid "Website"
 msgstr ""
 
 #: ../includes/class-itspc-admin.php:726

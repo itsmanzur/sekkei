@@ -1,7 +1,8 @@
 # Sekkei Market Leadership Roadmap 2026
 
-Updated: 15 June 2026  
-Status: Live on WordPress.org  
+Updated: 29 November 2026  
+Status: Live on WordPress.org (1.10.0 live; 1.10.1 cleanup built). Phases 1-5 shipped; 1.9.0/1.10.0 shipped most of sekkei-free-rich-roadmap.html. Left: Undo/Redo, two-way token sync, used-in-page color scanner, schema checker, Sekkei Pro. The task checkboxes in Phases 2-5 below were never ticked; those items shipped.  
+Release: `bash bin/build-release.sh` → dist/sekkei/ (SVN trunk) + dist/sekkei-<version>.zip  
 Positioning: Workflow OS for Elementor  
 Version path: v1.1 stability -> v2.0 pro-ready ecosystem
 

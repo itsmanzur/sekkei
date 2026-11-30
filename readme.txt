@@ -1,10 +1,10 @@
 === Sekkei - Section Planner & Workflow Toolkit for Elementor ===
-Contributors: itsmanzur
+Contributors: readscope, itsmanzur
 Tags: elementor, page builder, elementor addons, workflow, css generator
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,13 +124,18 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 
 == Changelog ==
 
+= 1.10.1 =
+* Removed the Cloud Workspace preview card from the Project Dashboard. It was a non-working mockup; Sekkei keeps all data in your browser and your own WordPress database. Any API key typed into it is cleared from browser storage.
+* Plugin author is now listed as The Readscope.
+* Readme: added missing upgrade notices for 1.9.0 and 1.10.0 and fixed changelog formatting.
+
 = 1.10.0 =
 * Added Quick Command Palette (Ctrl+K / Cmd+K) for global search, instant panel switching, audit triggers, and notes lookup
 * Added Project Dashboard Overview Metrics Grid featuring live section, checklist, health score, backup, feedback, and blocker stats
 * Added Mobile-Specific Audit Checks for small text sizes (< 16px), touch target bounds (< 44px), horizontal scroll overflows, and sticky header screen height
 * Added Broken Link Scanner detecting javascript:void links and validating #hash anchor references against DOM element IDs
 * Added Responsive CSS Builder generating Elementor tablet/mobile breakpoint media query blocks with one-click copy & snippet saving
-* Added Section Completion Tracker with toggle buttons (Design 🎨, Copy 📝, Responsive 📱) and live page progress bar in Planner
+* Upgraded Section Completion Tracker with per-section toggle buttons (Design 🎨, Copy 📝, Responsive 📱)
 * Added Panel Resize Width persistence using localStorage and double-click redock functionality
 
 = 1.9.0 =
@@ -146,6 +151,7 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 * Added Project Type Specific SOP Checklists (Local Business, SaaS, Restaurant, Portfolio, Clinic)
 * Added Checklist Item Priority Tags (Critical, Important, Nice) with filtering logic
 * Added Client-Ready Page Brief Export Modal with formatting and size estimates
+
 = 1.8.0 =
 * Added Scattered Custom CSS Hub for centralized scanning and two-way inline CSS updates in Elementor
 * Added Widget & Asset Bloat Audit scanner for high widget counts and active element frequency map
@@ -164,7 +170,7 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 * Added Elementor Global Styles database sync (writes design tokens directly to Elementor Kit via AJAX)
 * Added White-label Client Handoff HTML report with agency logo, custom title, and accent color
 * Enhanced pre-publish audit with generic/weak alt text detection
-* Added Cloud Workspace panel (coming soon — API keys not yet active)
+* Added Cloud Workspace preview panel (removed in 1.10.1)
 
 = 1.6.1 =
 * Added draggable floating trigger button (FAB) with position memory and double-click reset
@@ -240,16 +246,20 @@ From the Design Tokens panel, you can sync your design tokens and color palette 
 
 == Upgrade Notice ==
 
+= 1.10.1 =
+Removes the non-working Cloud Workspace preview, updates the author to The Readscope, and tidies the readme.
+
+= 1.10.0 =
+Adds Command Palette (Ctrl+K), Project Dashboard metrics, mobile audit checks, broken link scanner, and Responsive CSS Builder.
+
+= 1.9.0 =
+Adds palette presets, dark mode and harmony generators, type scale preview, 100-point audit score with fix suggestions, CSS fix snippets, and project-type SOP checklists.
+
 = 1.8.0 =
 Adds Scattered Custom CSS Hub, Widget & Asset Bloat Audit, PDF Sign-off Handoff Report, Auto-Generated Brand Style Guide, full Tabler Icons font, and fixes WCAG checker readability in Light Mode.
 
 = 1.7.0 =
-* UI polish: color-coded section type borders, Kanban status color accents, SaaS card elevation and hover effects
-* Fixed WCAG contrast checker badges unreadable in light mode
-* Fixed 999-day backup reminder showing for new users with no prior backup
-* Enhanced audit engine: inherited background contrast scanner, noopener security check, social media placeholder link detection
-* Reduced Tabler Icons font from 832KB to 10KB with expanded 55-icon subset
-Adds Elementor Global Styles sync, white-label client handoff reports, enhanced alt text audit, and Cloud Workspace panel.
+Adds Elementor Global Styles sync, white-label client handoff reports, enhanced alt text audit, and UI polish.
 
 = 1.6.1 =
 Adds draggable FAB and panel (Divi-style), Alt+1–9 keyboard shortcuts, iframe focus fix, and font CSS variable export.
