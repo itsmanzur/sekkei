@@ -646,6 +646,13 @@
             var data = e.data;
             if (!data || typeof data !== 'object') return;
 
+            if (data.type === 'check_editor') {
+                try {
+                    e.source.postMessage({ type: 'check_editor_reply', isElementor: true }, window.location.origin);
+                } catch (err) { /* ignore */ }
+                return;
+            }
+
             if (data.type === 'itspc_close_panel') {
                 closePanel();
                 return;

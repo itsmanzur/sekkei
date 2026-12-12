@@ -1,6 +1,6 @@
 === Sekkei - Section Planner & Workflow Toolkit for Elementor ===
 Contributors: itsmanzur
-Tags: elementor, page builder, elementor addons, workflow, css generator
+Tags: elementor, page builder, elementor addons, workflow, css generator, block-editor, gutenberg
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Elementor workflow toolkit - plan sections, run audits, manage client feedback, sync design tokens, and hand off projects — right beside your canvas.
+Elementor workflow toolkit - plan sections, run audits, manage client feedback, sync design tokens, and hand off projects — right beside your canvas. Works with both Elementor and the WordPress Block Editor (Gutenberg).
 
 == Description ==
 

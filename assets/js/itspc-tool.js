@@ -500,8 +500,33 @@ function init() {
   }
 
   loadState();
-  syncWithElementor();
-  startElementorAutoSync();
+  // Ask parent which editor we are in; only sync with Elementor when confirmed.
+  // Gutenberg (and standalone) get no reply or isElementor:false — skip silently.
+  (function startElementorSyncIfNeeded() {
+    if (window.parent === window) {
+      return;
+    }
+    var settled = false;
+    function onEditorCheck(event) {
+      if (event.origin !== window.location.origin) return;
+      if (!event.data || event.data.type !== 'check_editor_reply') return;
+      settled = true;
+      window.removeEventListener('message', onEditorCheck);
+      if (event.data.isElementor) {
+        syncWithElementor();
+        startElementorAutoSync();
+      }
+    }
+    window.addEventListener('message', onEditorCheck);
+    try {
+      window.parent.postMessage({ type: 'check_editor' }, window.location.origin);
+    } catch (e) { /* ignore */ }
+    setTimeout(function () {
+      if (!settled) {
+        window.removeEventListener('message', onEditorCheck);
+      }
+    }, 500);
+  })();
   initCrossTabSync();
   renderSections();
   renderChecklist();
