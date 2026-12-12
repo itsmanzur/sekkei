@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-duration="3200">
+	<style>
+		* { transform-box: view-box; }
+		.blk { fill: #c8ff00; animation: lit 3.2s infinite; }
+		.b2 { animation-delay: -2.4s; } .b3 { animation-delay: -1.6s; } .b4 { animation-delay: -.8s; }
+		@keyframes lit { 0%, 22% { fill-opacity: 1; } 28%, 94% { fill-opacity: .12; } 100% { fill-opacity: 1; } }
+		.cur { animation: cur 3.2s infinite; }
+		@keyframes cur {
+			0%, 18% { transform: translate(0, 0); animation-timing-function: ease-in-out; }
+			25%, 43% { transform: translate(-36px, 54px); animation-timing-function: ease-in-out; }
+			50%, 68% { transform: translate(36px, 54px); animation-timing-function: ease-in-out; }
+			75%, 93% { transform: translate(0, 116px); animation-timing-function: ease-in-out; }
+			100% { transform: translate(0, 0); }
+		}
+	</style>
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#1a2130"/>
+			<stop offset="1" stop-color="#0d0d0f"/>
+		</linearGradient>
+	</defs>
+	<rect width="256" height="256" rx="56" fill="url(#bg)"/>
+	<g stroke="#c8ff00" stroke-width="5" stroke-linejoin="round">
+		<rect class="blk b1" x="52" y="50" width="152" height="40" rx="9"/>
+		<rect class="blk b2" x="52" y="102" width="70" height="52" rx="9"/>
+		<rect class="blk b3" x="134" y="102" width="70" height="52" rx="9"/>
+		<rect class="blk b4" x="52" y="166" width="152" height="40" rx="9"/>
+	</g>
+	<path class="cur" d="M130 62L130 98L140 89L147 104L155 100L148 86L161 85Z" fill="#fff" stroke="#0d0d0f" stroke-width="4" stroke-linejoin="round"/>
+</svg>
